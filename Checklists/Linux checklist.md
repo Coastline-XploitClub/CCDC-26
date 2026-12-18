@@ -18,12 +18,11 @@
 > ℹ️ Be able to answer "what does your box do?"
 
 - [ ] Change root password for system (`root` never scored)
-```bash```
-# Change any users password
-  passwd <username>
-
-# Change root password
+- [ ] # Change root password
   passwd root
+```bash```
+# Change any users password (if need me)
+  passwd <username>
 
 # every UID 0 account (should be only root)
   awk -F: '$3==0 {print $1}' /etc/passwd
