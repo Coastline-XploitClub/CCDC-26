@@ -340,6 +340,28 @@ run_all_safe_options() {
         fi
     } > "$output_dir/users_privileges.txt" 2>&1
 
+    # UID 0 accounts, usable login shells, and login activity
+    {
+        echo "===== UID 0 Accounts (expected: root only) ====="
+        awk -F: '$3==0 {print $1}' /etc/passwd
+
+        echo ""
+        echo "===== Accounts with Potential Login Shells ====="
+        getent passwd | grep -vE 'nologin|false'
+
+        echo ""
+        echo "===== Recent Logins (last 20 records) ====="
+        last -n 20
+
+        echo ""
+        echo "===== Currently Logged-in Users (who) ====="
+        who
+
+        echo ""
+        echo "===== Current User Sessions and Activity (w) ====="
+        w
+    } > "$output_dir/current_logins.txt" 2>&1
+
     # Listening ports and associated processes/services
     if command -v ss > /dev/null 2>&1; then
         ss -tulnp > "$output_dir/ports_services.txt" 2>&1
