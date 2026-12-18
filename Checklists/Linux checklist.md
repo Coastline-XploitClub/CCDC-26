@@ -21,7 +21,7 @@
 - [ ] # Change root password
   passwd root
 ```bash```
-# Change any users password (if need me)
+# Change any users password (if need be)
   passwd <username>
 
 # every UID 0 account (should be only root)
