@@ -125,11 +125,11 @@ curl -fLO "https://raw.githubusercontent.com/Coastline-XploitClub/CCDC-26/main/S
 
 3. Verify the download and grant execution permissions
 ls -la
-chmod +x enumerator_final.sh
+chmod +x enumerator.sh
 
 
 4. Run the initial enumeration
-sudo ./enumerator_final.sh
+sudo ./enumerator.sh
 
 
 Verify that the enumeration report directory was created:
