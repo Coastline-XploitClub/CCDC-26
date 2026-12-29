@@ -160,7 +160,7 @@ sudo crontab -e
 
 
 Add the following line to run the enumeration script every 30 minutes:
-*/30 * * * * umask 027; cd /opt/ccdc-enumeration && PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin ./enumerator_final.sh > /dev/null 2>&1
+*/30 * * * * umask 027; cd /opt/ccdc-enumeration && PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin ./enumerator.sh > /dev/null 2>&1
 
 Save and exit.
 10. Verify the cron job
