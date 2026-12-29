@@ -1,0 +1,172 @@
+New CCDC Checklist
+
+---
+
+### **0 Pre-Game**
+
+- [ ] Confirm all team roles and communication channels
+- [ ] Identify scored services and assign watchers (scoring engine may appear as an unknown user)
+- [ ] Define credential change plan and change order
+- [ ] Prepare inject submission templates and documentation format
+- [ ] Write down the scoring engine source IPs
+- [ ] Create/Edit share sheet list of every box, who is working on it, and credential changes
+
+---
+
+# 1 Password change
+
+> ℹ️ Be able to answer "what does your box do?"
+
+- [ ] Change root password for system (`root` never scored)
+- [ ] # Change root password
+  passwd root
+```bash```
+# Change any users password (optional)
+  passwd <username>
+
+# every UID 0 account (should be only root)
+  awk -F: '$3==0 {print $1}' /etc/passwd
+  
+# find os distribution
+cat /etc/os-release
+
+#2 - Create User with Administrator Privs
+
+1. Create an administrative user
+useradd -m -s /bin/bash cc_admin
+passwd cc_admin
+
+2. Grant administrative privileges based on Distribution
+
+Ubuntu / Debian:
+usermod -aG sudo cc_admin
+
+
+RHEL / Rocky Linux / AlmaLinux / Fedora:
+usermod -aG wheel cc_admin
+
+
+Alpine Linux:
+adduser cc_admin wheel
+
+
+Alpine may require installing and configuring doas or sudo separately.
+
+3. Verify administrative access
+id cc_admin
+su - cc_admin
+sudo -l
+sudo whoami
+
+#3.  Disable SSH for root user
+
+1. Back up the SSH configuration
+cp -a /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+
+2. Modify the SSH configuration
+nano /etc/ssh/sshd_config
+
+
+Find or add the following setting before any Match blocks:
+PermitRootLogin no (you can also comment it out)
+
+
+3. Validate the SSH configuration
+/usr/sbin/sshd -t
+/usr/sbin/sshd -T | grep permitrootlogin
+
+
+Expected output:
+permitrootlogin no
+
+
+If the setting is incorrect, check for conflicting configurations under /etc/ssh/sshd_config.d/.
+
+4. Reload SSH based on distribution
+
+Ubuntu / Debian:
+systemctl reload ssh
+
+
+RHEL / Rocky Linux / AlmaLinux / Fedora:
+systemctl reload sshd
+
+
+Alpine Linux:
+rc-service sshd reload
+
+5. Verify root SSH access is denied
+
+ssh root@SERVER_IP
+
+Expected result: Permission denied.
+
+#5 - Running baseline script enumeration
+
+mkdir -p ~/enumeration
+cd ~/enumeration
+
+curl -fLO "https://raw.githubusercontent.com/Coastline-XploitClub/CCDC-26/main/Scripts/Linux%20Scripts/enumerator_final.sh"
+
+chmod +x enumerator_final.sh
+
+sudo ./enumerator_final.sh
+
+#6 - Creating cronjob 
+
+1. Create an enumeration directory
+mkdir -p ~/enumeration
+cd ~/enumeration
+
+
+2. Download the enumeration script
+curl -fLO "https://raw.githubusercontent.com/Coastline-XploitClub/CCDC-26/main/Scripts/Linux%20Scripts/enumerator_final.sh"
+
+
+3. Verify the download and grant execution permissions
+ls -la
+chmod +x enumerator_final.sh
+
+
+4. Run the initial enumeration
+sudo ./enumerator_final.sh
+
+
+Verify that the enumeration report directory was created:
+ls -lah
+
+
+5. Install and enable cron if not already installed
+Ubuntu / Debian:
+sudo apt install cron
+sudo systemctl enable --now cron
+
+
+6. Create a protected enumeration directory
+sudo install -d -o root -g cc_admin -m 2750 /opt/ccdc-enumeration
+
+
+7. Copy the enumeration script into the protected directory
+sudo install -o root -g cc_admin -m 750 /home/cc_admin/enumeration/enumerator_final.sh /opt/ccdc-enumeration/
+
+
+8. Create a symbolic link in the administrative user's directory
+ln -s /opt/ccdc-enumeration ~/enumeration/scheduled
+
+
+This allows cc_admin to access scheduled enumeration reports without switching to root.
+9. Configure the cron job
+sudo crontab -e
+
+
+Add the following line to run the enumeration script every 30 minutes:
+*/30 * * * * umask 027; cd /opt/ccdc-enumeration && PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin ./enumerator_final.sh > /dev/null 2>&1
+
+Save and exit.
+10. Verify the cron job
+sudo crontab -l
+
+
+11. Access the scheduled enumeration reports
+cd ~/enumeration/scheduled
+ls -lah
