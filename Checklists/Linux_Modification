@@ -120,7 +120,7 @@ cd ~/enumeration
 
 
 2. Download the enumeration script
-curl -fLO "https://raw.githubusercontent.com/Coastline-XploitClub/CCDC-26/main/Scripts/Linux%20Scripts/enumerator_final.sh"
+curl -fLO "https://raw.githubusercontent.com/Coastline-XploitClub/CCDC-26/main/Scripts/Linux%20Scripts/enumerator.sh"
 
 
 3. Verify the download and grant execution permissions
@@ -147,7 +147,7 @@ sudo install -d -o root -g cc_admin -m 2750 /opt/ccdc-enumeration
 
 
 7. Copy the enumeration script into the protected directory
-sudo install -o root -g cc_admin -m 750 /home/cc_admin/enumeration/enumerator_final.sh /opt/ccdc-enumeration/
+sudo install -o root -g cc_admin -m 750 /home/cc_admin/enumeration/enumerator.sh /opt/ccdc-enumeration/
 
 
 8. Create a symbolic link in the administrative user's directory
