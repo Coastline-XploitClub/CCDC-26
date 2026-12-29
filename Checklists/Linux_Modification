@@ -106,7 +106,7 @@ Expected result: Permission denied.
 mkdir -p ~/enumeration
 cd ~/enumeration
 
-curl -fLO "https://raw.githubusercontent.com/Coastline-XploitClub/CCDC-26/main/Scripts/Linux%20Scripts/enumerator_final.sh"
+curl -fLO "https://raw.githubusercontent.com/Coastline-XploitClub/CCDC-26/main/Scripts/Linux%20Scripts/enumerator.sh"
 
 chmod +x enumerator_final.sh
 
